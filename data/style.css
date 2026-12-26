@@ -1,0 +1,125 @@
+body {
+    display: flex;
+    margin: 0;
+    justify-content: center;  
+    width: 100%;
+    background-color: rgb(199, 230, 201);
+}
+
+.interactive_user_element {
+    box-shadow: 1px 2px 2px rgba(0, 0, 0, .50);
+    cursor: pointer;
+}
+
+.broad_column {
+    display: flex;
+    flex-direction: column;
+    /*border: 1px solid red;*/
+    min-height: 100vh;
+    flex: 1;
+    justify-items: center;
+    align-content: center;
+}
+
+.starter {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 5px;
+    color:white;
+    background-color: rgb(219, 135, 19);
+}
+
+.starter:hover {
+    opacity: 0.9;
+    scale: 1.03;
+}
+
+.starter:active {
+    scale: 1; 
+    box-shadow: inset 1px 2px 2px rgba(0, 0, 0, 0.25);
+}
+
+.control-container {
+    display: flex;
+    height: auto;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 500px;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    justify-content: space-around;
+    align-items: center;
+}
+
+.slider_block {
+    display: flex;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-content: center;
+    /*border: 1px solid green;*/
+    align-self: flex-start;
+    padding: 15px 15px;
+    gap: 10px;
+}
+
+.color_slider_container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    gap: 6px;
+}
+
+.color_slider_container label {
+    font-size: 12px;
+    line-height: 1;
+    margin: 0;
+    width: 3ch;                         /* reserves exact space for 3 digits ("255") */
+    flex-shrink: 0;                     /* stops Flexbox from compressing it */
+    text-align: center;
+    font-variant-numeric: tabular-nums; /* keeps digits 0–9 the same width */
+}
+
+input.color_slider[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 24px;
+    width: 300px;
+    border: 2px solid black;
+    border-radius: 25px;
+    accent-color: black;
+    cursor: pointer;
+    margin: 0;
+}
+
+input[id="id_red_slider"] {
+    background-color: red;
+}
+
+input[id="id_blue_slider"] {
+    background-color: blue;
+}
+
+input[id="id_green_slider"] {
+    background-color: green;
+}
+
+input[id="id_white_slider"] {
+    background-color: whitesmoke;
+}
+
+.target_color_container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.target_color_svg {
+  width: 100%;
+  max-width: 175px; /* optional cap so it doesn't blow up on wide screens */
+  height: auto;
+  display: block;   /* removes the tiny phantom gap under inline SVGs */
+}

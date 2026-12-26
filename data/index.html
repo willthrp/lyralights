@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="broad_column" id="left_broad_column">
+
+  </div>
+
+  <div class="broad_column" id="center_broad_column"> 
+    <div class="control-container">
+      <button class="starter interactive_user_element" id="func_1">Func 1</button>
+      <button class="starter interactive_user_element" id="func_2">Func 2</button>
+      <button class="starter interactive_user_element" id="func_3">Func 3</button>
+    </div>
+    <div class="slider_block">
+      <div class="color_slider_container">
+        <input class="color_slider interactive_user_element" type="range" id="id_red_slider" min="0" max="255" value="0">
+        <label for="id_red_slider">Red Channel</label>
+      </div>
+      <div class="color_slider_container">
+        <input class="color_slider interactive_user_element" type="range" id="id_blue_slider" min="0" max="255" value="0">
+        <label for="id_blue_slider">Blue Channel</label>
+      </div>
+      <div class="color_slider_container">
+        <input class="color_slider interactive_user_element" type="range" id="id_green_slider" min="0" max="255" value="0">
+        <label for="id_green_slider">Green Channel</label>
+      </div>
+      <div class="color_slider_container ">
+        <input class="color_slider interactive_user_element" type="range" id="id_white_slider" min="0" max="255" value="0">
+        <label for="id_white_slider">White Channel</label>
+      </div>
+    </div>
+    <div class="target_color_container">
+      <svg class="target_color_svg" viewBox="0 0 170 170">
+        <circle class="target_color_circle" cx="85" cy="85" r="70" fill="transparent" stroke="#27ae60" stroke-width="30" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="broad_column" id="right_broad_column">
+
+  </div>
+  
+  <!-- 
+  
+  -->
+  
+  <script src="script.js"></script>
+</body>
+</html>
