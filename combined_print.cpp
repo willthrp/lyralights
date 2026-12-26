@@ -263,7 +263,7 @@ document.querySelectorAll('.color_slider_container').forEach((container) => {
 
 function updateColorViewer() {
     const colorViewer = document.querySelector('.target_color_circle');
-    colorViewer.setAttribute('stroke', `rgb(${sliders.r.value}, ${sliders.green.value}, ${sliders.b.value})`);
+    colorViewer.setAttribute('stroke', `rgb(${sliders.r.value}, ${sliders.g.value}, ${sliders.b.value})`);
     console.log(colorViewer);
 }
 
@@ -283,7 +283,6 @@ document.getElementById('func_1').addEventListener('click', () => {
         console.log('isStarted is now ', isStarted);
     } else {
         console.log('isStarted is already ', isStarted);
-        isStartedTrueCount += 1;
     }
 });
 
@@ -294,9 +293,10 @@ document.getElementById('func_2').addEventListener('click', () => {
         console.log('isStarted is now ', isStarted);
         } else {
             console.log('isStarted is already ', isStarted);
-            isStartedFalseCount += 1;
     }
 });
+
+updateColorViewer();
 
 
 

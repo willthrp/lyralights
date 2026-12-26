@@ -36,6 +36,33 @@ function sendColor() {
   fetch(`/color?r=${r}&g=${g}&b=${b}&w=${w}`, { method: 'POST' });
 }
 
+function syncSliderLabels() {
+  document.querySelectorAll('.color_slider_container').forEach((container) => {
+    const slider = container.querySelector('.color_slider');
+    const label = container.querySelector('label');
+    label.textContent = slider.value;
+  });
+}
+
+async function loadState() {
+    try {
+        const res = await fetch('/state'); // commands server to fetch the state and awaits its reply
+        if (!res.ok) return; // Checks return code is ok (200-299)
+        const state = await res.json(); // Reads the body text out of the HTTP response envelope, content is converted to JavaScript object accesible with dot notation
+
+        isStarted = state.isStarted;
+        sliders.r.value = state.r;
+        sliders.g.value = state.g;
+        sliders.b.value = state.b;
+        sliders.w.value = state.w;
+
+        syncSliderLabels();
+        updateColorViewer();
+    } catch (err) {
+    console.error('Failed to load state:', err);
+    }
+}
+
 document.getElementById('func_1').addEventListener('click', () => {
     if (!isStarted) {
         isStarted = true;
@@ -57,6 +84,6 @@ document.getElementById('func_2').addEventListener('click', () => {
 });
 
 updateColorViewer();
-
+loadState();
 
 

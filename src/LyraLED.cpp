@@ -1,6 +1,6 @@
-#include <LyraLED.h>
+#include "LyraLED.h"
 #include <Adafruit_NeoPixel.h>
-#include <LyraConfig.h>
+#include "LyraConfig.h"
 
 namespace {
   // Truly private to LyraLED.cpp — accessible inside LyraLED:: below,
@@ -46,6 +46,10 @@ namespace LyraLED {
 
     void setTargetBrightness(uint8_t level) {
         targetBrightness = level;
+    }
+
+    State getState() {
+        return { colorR, colorG, colorB, colorW, targetBrightness };
     }
 
     void loop() {

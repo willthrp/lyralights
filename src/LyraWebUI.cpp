@@ -34,6 +34,20 @@ namespace {
       server.send(200, "text/plain", "OK");
     });
 
+    server.on("/state", HTTP_GET, [] () {
+      LyraLED::State s = LyraLED::getState();
+      String json = "{";
+        json += "\"isStarted\":" + String(isStarted ? "true" : "false") + ",";
+        json += "\"r\":" + String(s.r) + ",";
+        json += "\"g\":" + String(s.g) + ",";
+        json += "\"b\":" + String(s.b) + ",";
+        json += "\"w\":" + String(s.w) + ",";
+        json += "\"brightness\":" + String(s.targetBrightness);
+        json += "}";
+
+        server.send(200, "application/json", json);
+      });
+
     server.serveStatic("/style.css", LittleFS, "/style.css");
     server.serveStatic("/script.js", LittleFS, "/script.js");
     server.serveStatic("/", LittleFS, "/index.html");

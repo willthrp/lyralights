@@ -85,13 +85,37 @@ body {
 input.color_slider[type="range"] {
     -webkit-appearance: none;
     appearance: none;
-    height: 24px;
+    height: 36px;
     width: 300px;
     border: 2px solid black;
     border-radius: 25px;
     accent-color: black;
     cursor: pointer;
     margin: 0;
+}
+
+/* Chrome, Safari, Edge, iOS */
+input.color_slider[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 68px;
+  height: 36px;
+  border-radius: 9999px;
+  background: white;
+  opacity: 0.2;
+  border: 3px solid black;
+  cursor: pointer;
+}
+
+/* Firefox */
+input.color_slider[type="range"]::-moz-range-thumb {
+  width: 68px;
+  height: 36px;
+  border-radius: 9999px;
+  background: white;
+  opacity: 0.2;
+  border: 3px solid black;
+  cursor: pointer;
 }
 
 input[id="id_red_slider"] {
