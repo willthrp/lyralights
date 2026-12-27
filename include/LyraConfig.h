@@ -6,6 +6,7 @@
 constexpr uint8_t LED_PIN = 10;
 constexpr uint16_t NUM_LEDS = 12;
 constexpr unsigned long stepInterval = 4; // 255 * 4 ms ≈ 1.0 s total
+constexpr float fadeSpeed = 0.08f;
 
 // Wi-Fi Access Point & Web Server configuration
 constexpr const char* LYRA_AP_SSID = "LyraLights";

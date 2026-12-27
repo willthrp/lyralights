@@ -38,6 +38,7 @@ document.querySelectorAll('.preset_button').forEach(btn => {
             headers: { 'Content-Type': 'application/x-www-form-urlencoded'},
             body: `name=${encodeURIComponent(presetName)}`
         });
+        loadState();
     });
 });
 
