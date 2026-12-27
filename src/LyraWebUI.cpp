@@ -48,6 +48,39 @@ namespace {
         server.send(200, "application/json", json);
       });
 
+      /* Registers the POST /preset endpoint to handle preset button presses from the
+        web UI. Checks that a 'name' argument was sent, matches it against the known
+        presets in LyraConfig, and returns an HTTP 400/404 error if missing or
+        unrecognized. When matched, flags colorDirty so the main loop applies the
+        new preset color cleanly, then replies with 200 OK. */
+      server.on("/preset", HTTP_POST, []() {
+        if (!server.hasArg("name")) {
+            server.send(400, "text/plain", "Missing preset name");
+            return;
+        }
+
+        String name = server.arg("name");
+
+        if (name == "amber") {
+            LyraLED::setTargetColor(LyraPresets::AMBER);
+        } else if (name == "warm_white") {
+            LyraLED::setTargetColor(LyraPresets::WARM_WHITE);
+        } else if (name == "native_white") {
+            LyraLED::setTargetColor(LyraPresets::NATIVE_WHITE);
+        } else if (name == "deep_amber") {
+            LyraLED::setTargetColor(LyraPresets::DEEP_AMBER);
+        } else if (name == "red") {
+            LyraLED::setTargetColor(255, 0, 0, 0);
+        } else if (name == "blue") {
+            LyraLED::setTargetColor(0, 0, 255, 0);
+        } else {
+            server.send(404, "text/plain", "Unknown preset");
+            return;
+        }
+
+      server.send(200, "text/plain", "OK");
+    });
+
     server.serveStatic("/style.css", LittleFS, "/style.css");
     server.serveStatic("/script.js", LittleFS, "/script.js");
     server.serveStatic("/", LittleFS, "/index.html");

@@ -32,7 +32,7 @@ namespace LyraLED {
 
     void begin() {
         ring.begin();
-        ring.setBrightness(255);
+        ring.setBrightness(80);
         ring.show();
     }
 
@@ -42,6 +42,18 @@ namespace LyraLED {
         colorB = b;
         colorW = w;
         colorDirty = true;
+    }
+
+    void setTargetColor(uint32_t hex) {
+        /*Function Overloading which accepts the 32 bit hex value stored in LyraPresets,
+        converts them to rgbw, and sends their respective values to the other
+        setTargetColor function. */
+        uint8_t w = (hex >> 24) & 0xFF;
+        uint8_t r = (hex >> 16) & 0xFF;
+        uint8_t g = (hex >> 8)  & 0xFF;
+        uint8_t b =  hex        & 0xFF;
+
+        setTargetColor(r, g, b, w);
     }
 
     void setTargetBrightness(uint8_t level) {

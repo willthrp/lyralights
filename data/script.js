@@ -8,6 +8,11 @@ const sliders = {
 };
 
 document.querySelectorAll('.color_slider_container').forEach((container) => {
+    /*  Loops through every .color_slider_container to wire up each slider with its
+        matching label. Sets the label to the slider's initial value on page load,
+        then listens for real-time 'input' events as the user drags to update the
+        displayed value, log it to the console, send the updated RGBW values to the
+        ESP32 via sendColor(), and refresh the on-screen color preview. */
     const slider = container.querySelector('.color_slider');
     const label = container.querySelector('label');
 
@@ -18,7 +23,22 @@ document.querySelectorAll('.color_slider_container').forEach((container) => {
         sendColor();
         updateColorViewer()
     });
+});
 
+document.querySelectorAll('.preset_button').forEach(btn => {
+    /* Attaches a click listener to every .preset_button element. When tapped,
+        reads its data-preset attribute and sends it as a URL-encoded POST request
+        (name=<preset>) to the ESP32's /preset route so the firmware can look up
+        and apply the matching color preset. */
+    btn.addEventListener('click', () => {
+        const presetName = btn.dataset.preset;
+
+        fetch('/preset', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded'},
+            body: `name=${encodeURIComponent(presetName)}`
+        });
+    });
 });
 
 function updateColorViewer() {

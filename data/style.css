@@ -1,5 +1,7 @@
-body {
+@media all {body {
+    font-family: Helvetica, Arial, sans-serif;
     display: flex;
+    flex-wrap: wrap;
     margin: 0;
     justify-content: center;  
     width: 100%;
@@ -9,18 +11,38 @@ body {
 .interactive_user_element {
     box-shadow: 1px 2px 2px rgba(0, 0, 0, .50);
     cursor: pointer;
+} .interactive_user_element:hover {
+    opacity: 0.9;
+    scale: 1.03;
+} .interactive_user_element:active {
+    scale: 1; 
+    box-shadow: inset 1px 2px 2px rgba(0, 0, 0, 0.25);
 }
 
 .broad_column {
     display: flex;
     flex-direction: column;
+    flex: 1 1 300px;
     /*border: 1px solid red;*/
     min-height: 100vh;
+    min-width: 300px;
     flex: 1;
     justify-items: center;
     align-content: center;
     padding-top: 50px;
     gap: 15px;
+}
+
+#left_broad_column {
+    border-right: 2px solid rgba(0, 0, 0, 0.4);
+}
+
+#center_broad_column {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+#right_broad_column {
+    border-left: 2px solid rgba(0, 0, 0, 0.4);
 }
 
 .starter {
@@ -156,4 +178,86 @@ input[id="id_white_slider"] {
   max-width: 175px; /* optional cap so it doesn't blow up on wide screens */
   height: auto;
   display: block;   /* removes the tiny phantom gap under inline SVGs */
+}
+
+.preset_grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.preset_card {      /* wrapper for the button div and the label div */
+    display: flex;
+    width: fit-content;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.preset_button_container { /* div for the preset button */
+    width: fit-content;
+    padding: 8px;
+}
+
+.preset_button {
+    width: 100px;
+    height: 100px;
+    border: none;
+    border-radius: 9999px;
+}
+
+.preset_label_container {   /* div for preset button label */
+    justify-content: center;
+    width: fit-content;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.preset_label {
+    font-size: 18px;
+}
+
+#deep_amber {background-color: rgba(255, 27, 8, 1);}
+#amber {background-color: rgba(255, 42, 15, 1);}
+#warm_white {background-color: rgba(255, 73, 30, 1);}
+#native_white {background-color: rgba(255, 181, 107, 1);}
+#red {background-color: rgba(255, 0, 0, 1);}
+#blue {background-color: rgba(0, 0, 255, 1);}
+
+.debug {
+   /* border: 2px solid black; */
+}
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .broad_column {
+        min-height: auto;
+        width: 100%;
+        padding-top: 24px;
+        padding-bottom: 24px;
+        box-sizing: border-box;
+    }
+
+    #center_broad_column {
+        order: 1;
+    }
+
+    #right_broad_column {
+        order: 2;
+        border-left: none;
+        border-top: 2px solid rgba(0, 0, 0, 0.3);
+        min-height: 100vh;
+    }
+
+    #left_broad_column {
+        order: 3;
+        border-right: none;
+        border-top: 2px solid rgba(0, 0, 0, 0.3);
+        min-height: 100vh;
+    }
+} 
 }
